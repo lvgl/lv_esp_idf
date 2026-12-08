@@ -1,3 +1,4 @@
 description: LVGL Example
 dependencies:
-  bsp_replaceme: "*"
+  lvgl/lvgl: "9.6.0"
+  # Add your board's BSP once, e.g.: idf.py add-dependency "espressif/esp-box-3"

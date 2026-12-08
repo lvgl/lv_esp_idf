@@ -1,0 +1,10 @@
+# LVGL options for every board. The LVGL Editor merges this file and the
+# fragments in configs/fragments/ chosen in its project create (later ones win)
+# into ui.conf. ESP-IDF and port settings stay in sdkconfig.defaults.
+
+# Required by the C code exported from the Editor
+CONFIG_LV_USE_OBJ_NAME=y
+CONFIG_LV_USE_TRANSLATION=y
+
+# Shown when no UI is exported to ui/ yet
+CONFIG_LV_USE_DEMO_WIDGETS=y
