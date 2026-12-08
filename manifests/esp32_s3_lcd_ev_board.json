@@ -1,7 +1,6 @@
 {
     "name": "ESP32-S3-LCD-EV-Board (ESP-IDF)",
     "groups": [
-        "ESP-IDF",
         "Espressif"
     ],
     "maintainer": "LVGL",

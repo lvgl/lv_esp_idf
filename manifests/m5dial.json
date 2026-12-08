@@ -1,7 +1,6 @@
 {
     "name": "M5Stack Dial (ESP-IDF)",
     "groups": [
-        "ESP-IDF",
         "Espressif",
         "M5Stack"
     ],

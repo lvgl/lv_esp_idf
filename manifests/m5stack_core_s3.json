@@ -1,7 +1,6 @@
 {
     "name": "M5Stack CoreS3 (ESP-IDF)",
     "groups": [
-        "ESP-IDF",
         "Espressif",
         "M5Stack"
     ],

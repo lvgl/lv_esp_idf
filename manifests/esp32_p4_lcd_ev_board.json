@@ -1,7 +1,6 @@
 {
     "name": "ESP32-P4-Function-EV-Board (ESP-IDF)",
     "groups": [
-        "ESP-IDF",
         "Espressif"
     ],
     "maintainer": "LVGL",
