@@ -1,7 +1,12 @@
 {
-    "name": "M5SDial",
+    "name": "M5Stack Dial (ESP-IDF)",
+    "groups": [
+        "ESP-IDF",
+        "Espressif",
+        "M5Stack"
+    ],
     "maintainer": "LVGL",
-    "hostOperatingsystem": [
+    "host_operating_system": [
         "Linux",
         "Windows",
         "MacOS"
@@ -10,8 +15,8 @@
         "ESP-IDF"
     ],
     "hardware": {
-        "chipVendor": "Espressif",
-        "manufacturer": "Espressif",
+        "chip_vendor": "Espressif",
+        "manufacturer": "M5Stack",
         "specs": {
             "MCU": "ESP32-S3",
             "RAM": "512 KB internal SRAM, 8 MB external PSRAM",
@@ -27,56 +32,54 @@
         }
     },
     "description": "As a versatile embedded development board, M5Dial integrates the necessary features and sensors for various smart home control applications. It features a 1.28-inch round TFT touchscreen, a rotary encoder, an RFID detection module, an RTC circuit, a buzzer, and under-screen buttons, enabling users to easily implement a wide range of creative projects.",
-    "shortDescription": "LVGL ported to the M5SDial using Espressif BSP.",
-    "urlToClone": "https://github.com/lvgl/lv_esp_idf.git",
+    "short_description": "M5Stack Dial running LVGL on ESP-IDF.",
+    "url_to_clone": "https://github.com/lvgl/lv_esp_idf.git",
     "logos": [
-        "https://raw.githubusercontent.com/lvgl/project-creator/master/meta/images/espressif/logo.svg"
+        "https://static.lvgl.io/lvgl_project_creator/meta/images/espressif/logo.svg"
     ],
     "image": "https://raw.githubusercontent.com/lvgl/lv_esp_idf/master/board_images/M5Stack-Dial.webp",
-    "branches": [
-        "release/v9.2"
-    ],
-    "getStartedInstructions": "1. Set up [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html)\n2. `idf.py -p <COMx or /dev/ttyx> flash monitor`",
-    "settings": [
+    "get_started_instructions": "1. Set up [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html)\n2. Add the board's BSP: `idf.py add-dependency \"espressif/m5dial\"`\n3. `idf.py -p <COMx or /dev/ttyx> flash monitor`",
+    "lvgl_version": "v9.6.0",
+    "ui_folder_path": "ui",
+    "defconfig_output_path": "ui.conf",
+    "configs": [
         {
-            "type": "always",
-            "label": "set the BSP dependency",
-            "actions": [
-                {
-                    "toReplace": "bsp_replaceme",
-                    "newContent": "m5dial",
-                    "filePath": "main/idf_component.yml"
-                }
+            "name": "ESP-IDF",
+            "description": "LVGL with the board's display and touch drivers from Espressif's BSP.",
+            "defconfigs": [
+                "configs/esp_idf.defconfig"
+            ]
+        }
+    ],
+    "common_options": [
+        {
+            "name": "Performance monitor",
+            "description": "Show FPS and CPU usage on the screen.",
+            "defconfigs": [
+                "configs/fragments/perf_monitor.defconfig"
             ]
         },
         {
-            "type": "dropdown",
-            "label": "Show performance monitor",
-            "options": [
-                {
-                    "name": "Yes",
-                    "value": "1",
-                    "default": "true"
-                },
-                {
-                    "name": "No",
-                    "value": "0"
-                }
-            ],
-            "actions": [
-                {
-                    "ifValue": "1",
-                    "toReplace": "CONFIG_LV_USE_PERF_MONITOR=.+",
-                    "newContent": "CONFIG_LV_USE_PERF_MONITOR=y",
-                    "filePath": "sdkconfig.defaults"
-                },
-                {
-                    "ifValue": "0",
-                    "toReplace": "CONFIG_LV_USE_PERF_MONITOR=.+",
-                    "newContent": "CONFIG_LV_USE_PERF_MONITOR=n",
-                    "filePath": "sdkconfig.defaults"
-                }
+            "name": "Logging",
+            "description": "Print LVGL's warnings and errors to the serial console.",
+            "defconfigs": [
+                "configs/fragments/log.defconfig"
+            ]
+        },
+        {
+            "name": "Asserts",
+            "description": "Make LVGL halt on NULL pointers, failed allocations and invalid styles.",
+            "defconfigs": [
+                "configs/fragments/asserts.defconfig"
+            ]
+        },
+        {
+            "name": "Show redrawn areas",
+            "description": "Draw a random colored overlay on the areas LVGL redraws.",
+            "defconfigs": [
+                "configs/fragments/refr_debug.defconfig"
             ]
         }
-    ]
+    ],
+    "settings": []
 }

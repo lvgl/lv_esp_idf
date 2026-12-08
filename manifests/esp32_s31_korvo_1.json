@@ -1,7 +1,11 @@
 {
-    "name": "ESP32-S31-Korvo-1",
+    "name": "ESP32-S31-Korvo-1 (ESP-IDF)",
+    "groups": [
+        "ESP-IDF",
+        "Espressif"
+    ],
     "maintainer": "LVGL",
-    "hostOperatingsystem": [
+    "host_operating_system": [
         "Linux",
         "Windows",
         "MacOS"
@@ -10,7 +14,7 @@
         "ESP-IDF"
     ],
     "hardware": {
-        "chipVendor": "Espressif",
+        "chip_vendor": "Espressif",
         "manufacturer": "Espressif",
         "specs": {
             "MCU": "ESP32-S31",
@@ -27,56 +31,54 @@
         }
     },
     "description": "The ESP32-S31-Korvo-1 is a multimedia development board based on the ESP32-S31-WROOM-3 module, targeting smart audio and HMI applications. The mainboard integrates a dual-microphone array, an ES8389 audio codec with dual speaker outputs, an addressable RGB LED, a microSD card slot, a camera connector and four function buttons (PLAY, SET, VOL- and VOL+). The display is provided by the separate ESP32-S3-LCD-EV-Board-SUB3 subboard, an 800x480 RGB LCD with a GT1151 capacitive touch panel, attached through the board's LCD connector.",
-    "shortDescription": "LVGL ported to the ESP32-S31-Korvo-1 using Espressif BSP.",
-    "urlToClone": "https://github.com/lvgl/lv_esp_idf.git",
+    "short_description": "Espressif ESP32-S31-Korvo-1 running LVGL on ESP-IDF.",
+    "url_to_clone": "https://github.com/lvgl/lv_esp_idf.git",
     "logos": [
-        "https://raw.githubusercontent.com/lvgl/project-creator/master/meta/images/espressif/logo.svg"
+        "https://static.lvgl.io/lvgl_project_creator/meta/images/espressif/logo.svg"
     ],
     "image": "https://raw.githubusercontent.com/lvgl/lv_esp_idf/master/board_images/espressif-ESP32-S31-Korvo-1.webp",
-    "branches": [
-        "release/v9.2"
-    ],
-    "getStartedInstructions": "1. Attach the ESP32-S3-LCD-EV-Board-SUB3 LCD subboard to the LCD connector.\n2. Set up [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s31/get-started/index.html). ESP32-S31 is currently a preview target, so the master branch of ESP-IDF is required.\n3. `idf.py --preview set-target esp32s31`\n4. `idf.py -p <COMx or /dev/ttyx> flash monitor`",
-    "settings": [
+    "get_started_instructions": "1. Attach the ESP32-S3-LCD-EV-Board-SUB3 LCD subboard to the LCD connector.\n2. Set up [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s31/get-started/index.html). ESP32-S31 is currently a preview target, so the master branch of ESP-IDF is required.\n3. `idf.py --preview set-target esp32s31`\n4. Add the board's BSP: `idf.py add-dependency \"espressif/esp32_s31_korvo_1\"`\n5. `idf.py -p <COMx or /dev/ttyx> flash monitor`",
+    "lvgl_version": "v9.6.0",
+    "ui_folder_path": "ui",
+    "defconfig_output_path": "ui.conf",
+    "configs": [
         {
-            "type": "always",
-            "label": "set the BSP dependency",
-            "actions": [
-                {
-                    "toReplace": "bsp_replaceme",
-                    "newContent": "esp32_s31_korvo_1",
-                    "filePath": "main/idf_component.yml"
-                }
+            "name": "ESP-IDF",
+            "description": "LVGL with the board's display and touch drivers from Espressif's BSP.",
+            "defconfigs": [
+                "configs/esp_idf.defconfig"
+            ]
+        }
+    ],
+    "common_options": [
+        {
+            "name": "Performance monitor",
+            "description": "Show FPS and CPU usage on the screen.",
+            "defconfigs": [
+                "configs/fragments/perf_monitor.defconfig"
             ]
         },
         {
-            "type": "dropdown",
-            "label": "Show performance monitor",
-            "options": [
-                {
-                    "name": "Yes",
-                    "value": "1",
-                    "default": "true"
-                },
-                {
-                    "name": "No",
-                    "value": "0"
-                }
-            ],
-            "actions": [
-                {
-                    "ifValue": "1",
-                    "toReplace": "CONFIG_LV_USE_PERF_MONITOR=.+",
-                    "newContent": "CONFIG_LV_USE_PERF_MONITOR=y",
-                    "filePath": "sdkconfig.defaults"
-                },
-                {
-                    "ifValue": "0",
-                    "toReplace": "CONFIG_LV_USE_PERF_MONITOR=.+",
-                    "newContent": "CONFIG_LV_USE_PERF_MONITOR=n",
-                    "filePath": "sdkconfig.defaults"
-                }
+            "name": "Logging",
+            "description": "Print LVGL's warnings and errors to the serial console.",
+            "defconfigs": [
+                "configs/fragments/log.defconfig"
+            ]
+        },
+        {
+            "name": "Asserts",
+            "description": "Make LVGL halt on NULL pointers, failed allocations and invalid styles.",
+            "defconfigs": [
+                "configs/fragments/asserts.defconfig"
+            ]
+        },
+        {
+            "name": "Show redrawn areas",
+            "description": "Draw a random colored overlay on the areas LVGL redraws.",
+            "defconfigs": [
+                "configs/fragments/refr_debug.defconfig"
             ]
         }
-    ]
+    ],
+    "settings": []
 }

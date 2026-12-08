@@ -9,8 +9,14 @@
 #include "esp_log.h"
 #include "esp_idf_version.h"
 
-#include "lv_demos.h"
 #include "bsp/esp-bsp.h"
+
+#if HAS_UI
+/* Header exported by the LVGL Pro Editor into the ui/ folder */
+#include "ui.h"
+#else
+#include "lv_demos.h"
+#endif
 
 #if CONFIG_IDF_TARGET_ESP32P4 && ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 1, 0)
 #include "hal/cache_ll.h"
@@ -42,12 +48,23 @@ void app_main(void)
     /* Set display brightness to 100% */
     bsp_display_backlight_on();
 
-    ESP_LOGI(TAG, "Display LVGL demo");
     bsp_display_lock(0);
-    // lv_demo_widgets();      /* A widgets example */
-    lv_demo_music();        /* A modern, smartphone-like music player demo. */
-    // lv_demo_stress();       /* A stress test for LVGL. */
-    // lv_demo_benchmark();    /* A demo to measure the performance of LVGL or to compare different settings. */
+#if HAS_UI
+    /* Initialize the UI exported from the LVGL Pro Editor.
+     * "A:" is the path of the file-based assets (images, fonts), if any. */
+    ESP_LOGI(TAG, "Display the UI");
+    ui_init("A:");
+
+    /* Load one of your screens, e.g.:
+     *     lv_screen_load(screen_1_create());
+     */
+#else
+    /* No UI exported yet: run the widgets demo.
+     * Export your UI from the LVGL Pro Editor into ui/ to see it here.
+     * Other demos (music, benchmark, ...) can be enabled in menuconfig. */
+    ESP_LOGI(TAG, "Display LVGL demo");
+    lv_demo_widgets();
+#endif
     bsp_display_unlock();
 
 #if LOG_MEM_INFO
