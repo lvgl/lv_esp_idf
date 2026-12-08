@@ -21,7 +21,7 @@
             "RAM": "512 KB internal SRAM, 8/16 MB external PSRAM",
             "Flash": "2/4/8/16 MB",
             "GPU": "None",
-            "Resolution": "800x480",
+            "Resolution": "800x480?",
             "Display Size": "4.3” / 3.95”",
             "Interface": "RGB LCD",
             "Color Depth": "24-bit",
@@ -37,7 +37,7 @@
         "https://static.lvgl.io/lvgl_project_creator/meta/images/espressif/logo.svg"
     ],
     "image": "https://raw.githubusercontent.com/lvgl/lv_esp_idf/master/board_images/espressif-ESP32-S3-LCD-EV-Board.webp",
-    "get_started_instructions": "1. Set up [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html)\n2. Add the board's BSP: `idf.py add-dependency \"espressif/esp32_s3_lcd_ev_board\"`\n3. `idf.py -p <COMx or /dev/ttyx> flash monitor`",
+    "get_started_instructions": "1. Set up [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html)\n2. Add the board's BSP: `idf.py add-dependency \"espressif/esp32_s3_lcd_ev_board\"`. It detects the 800x480 or the 480x480 LCD sub-board at startup; pick the matching resolution when you create the project.\n3. `idf.py -p <COMx or /dev/ttyx> flash monitor`",
     "lvgl_version": "v9.6.0",
     "ui_folder_path": "ui",
     "defconfig_output_path": "ui.conf",

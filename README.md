@@ -84,8 +84,9 @@ your screen's create function:
 lv_screen_load(your_screen_create());
 ```
 
-Until `ui/CMakeLists.txt` exists, the widgets demo runs. Other LVGL demos, such
-as music or benchmark, can be enabled in `idf.py menuconfig`.
+Until `ui/CMakeLists.txt` exists, the widgets demo runs. To run another LVGL
+demo, such as music or benchmark, enable it in `idf.py menuconfig` and call it,
+for example `lv_demo_music()`, instead of `lv_demo_widgets()` in `main.c`.
 
 ## Configuration
 

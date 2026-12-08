@@ -61,7 +61,8 @@ void app_main(void)
 #else
     /* No UI exported yet: run the widgets demo.
      * Export your UI from the LVGL Pro Editor into ui/ to see it here.
-     * Other demos (music, benchmark, ...) can be enabled in menuconfig. */
+     * For another demo (music, benchmark, ...) enable it in menuconfig and
+     * call it here instead. */
     ESP_LOGI(TAG, "Display LVGL demo");
     lv_demo_widgets();
 #endif
