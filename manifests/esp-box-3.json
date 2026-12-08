@@ -1,7 +1,6 @@
 {
     "name": "ESP32-S3-BOX-3 (ESP-IDF)",
     "groups": [
-        "ESP-IDF",
         "Espressif"
     ],
     "maintainer": "LVGL",

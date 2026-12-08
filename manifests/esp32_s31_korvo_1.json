@@ -1,7 +1,6 @@
 {
     "name": "ESP32-S31-Korvo-1 (ESP-IDF)",
     "groups": [
-        "ESP-IDF",
         "Espressif"
     ],
     "maintainer": "LVGL",
